@@ -9,10 +9,33 @@ export interface DevnetAnchorResult {
   note: string;
 }
 
+interface OptionalSolanaWeb3 {
+  Connection: new (endpoint: string, commitment?: string) => {
+    getBalance(pubkey: unknown, commitment?: string): Promise<number>;
+  };
+  Keypair: {
+    fromSecretKey(secretKey: Uint8Array): Promise<{ publicKey: { toBase58(): string } }>;
+  };
+  PublicKey: new (value: string) => unknown;
+  TransactionInstruction: new (opts: {
+    programId: unknown;
+    keys: Array<{ pubkey: unknown; isSigner: boolean; isWritable: boolean }>;
+    data: Buffer;
+  }) => unknown;
+  Transaction: new () => { add(ix: unknown): unknown };
+  sendAndConfirmTransaction(
+    connection: unknown,
+    transaction: unknown,
+    signers: unknown[],
+    options?: { commitment?: string }
+  ): Promise<string>;
+}
+
 /**
  * Optional Solana Devnet SPL Memo anchor module.
  * Isolated under src/engine/onchain/ and backed by `optionalDependencies.@solana/web3.js`
- * so the browser bundle and core engine remain 100% zero-runtime-dependency.
+ * so the browser bundle and core engine remain 100% zero-runtime-dependency and compile
+ * cleanly with `tsc --noEmit` even when `--omit=optional` is used.
  *
  * Public `requestAirdrop` on api.devnet.solana.com permanently returns HTTP 410 Gone,
  * so this module fails fast unless `SOLANA_DEVNET_KEYPAIR_JSON` is provided and funded
@@ -39,9 +62,10 @@ export async function anchorMemoOnDevnet(
     };
   }
 
-  let web3: typeof import('@solana/web3.js');
+  let web3: OptionalSolanaWeb3;
   try {
-    web3 = await import('@solana/web3.js');
+    const optionalPkg = '@solana/web3.js';
+    web3 = (await import(/* @vite-ignore */ optionalPkg)) as OptionalSolanaWeb3;
   } catch (importErr) {
     const code = (importErr as { code?: string })?.code ?? '';
     const msg = importErr instanceof Error ? importErr.message : String(importErr);

@@ -8,7 +8,7 @@
 
 | Artifact / Claim | Provenance | Live Link / Status |
 | :--- | :--- | :--- |
-| **Live Browser Guardrail & Proof Deck** | **Zero-Key Static App** | `https://<GITHUB_USER>.github.io/<REPO_NAME>/` *(relative `./assets/` build verified via `vite preview` HTTP 200)* |
+| **Live Browser Guardrail & Proof Deck** | **Zero-Key Static App** | [`https://belnadir2005.github.io/aegishop-solana-capital-agent/`](https://belnadir2005.github.io/aegishop-solana-capital-agent/) *(relative `./assets/` build verified via `vite preview` HTTP 200)* |
 | **Live Mainnet-Beta `RouteConfig` Binary Decoder** | **LIVE MAINNET RPC** | [`7PjbPZ6A3SNFRc1J8EA9B58K7CM66WDabTNcJ5EfH7D`](https://explorer.solana.com/address/7PjbPZ6A3SNFRc1J8EA9B58K7CM66WDabTNcJ5EfH7D) — Anchor discriminator `c703e687c62b39a0`, 3 prepaid SOL hops, `invariantsOk=true` |
 | **3 Real Mainnet Routes Guardrail Proof** | **LIVE MAINNET RPC** | Saved read-only output in [`evidence/preflight-real-routes.txt`](./evidence/preflight-real-routes.txt) (`npm run preflight:real-route`) |
 | **4/4 Mainnet-Beta Protocol Program IDs** | **LIVE MAINNET RPC** | `SAPpUhsW…`, `3jLoS2wb…`, `4TPCmR2u…`, `2JEv3pD6…` — all 4 verified `exists=true, executable=true` |

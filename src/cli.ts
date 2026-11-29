@@ -20,7 +20,10 @@ async function runGenDevnetKeypair(): Promise<void> {
   let secretBytes: number[];
 
   try {
-    const web3 = await import('@solana/web3.js');
+    const optionalPkg = '@solana/web3.js';
+    const web3 = (await import(/* @vite-ignore */ optionalPkg)) as {
+      Keypair: { generate(): Promise<{ publicKey: { toBase58(): string }; secretKey: Uint8Array }> };
+    };
     const kp = await web3.Keypair.generate();
     pubkeyBase58 = kp.publicKey.toBase58();
     secretBytes = Array.from(kp.secretKey);
