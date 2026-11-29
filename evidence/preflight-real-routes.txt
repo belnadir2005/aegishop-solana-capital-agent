@@ -1,0 +1,20 @@
+=== AegisHop Read-Only Guardrail Evaluation on 3 Real Mainnet-Beta RouteConfig Accounts ===
+Timestamp: 2026-11-29T10:32:33.752Z
+RPC: https://api.mainnet-beta.solana.com
+Program: 3jLoS2wbNgtKzieUUxwg6Xhdv6gbZkHDtPWA9ZAgspFh
+
+Account: 7PjbPZ6A3SNFRc1J8EA9B58K7CM66WDabTNcJ5EfH7D (https://explorer.solana.com/address/7PjbPZ6A3SNFRc1J8EA9B58K7CM66WDabTNcJ5EfH7D)
+  Decoded: originalMint=So11111111111111111111111111111111111111112 | hops=3 | prepaid=3 | hopAmountRaw=10000000 | invariantsOk=true
+  LiveMint: SPL Token mint inspected live (mint revoked, freeze revoked)
+  Verdict:  PASS (8/8) | authorityMode=REVOKED_AUTHORITY_REQUIRED | source=LIVE_RPC
+
+Account: C7xBhcseqUysF99HtSEJx5j3LHYDrrPjfknXFgsh9vx (https://explorer.solana.com/address/C7xBhcseqUysF99HtSEJx5j3LHYDrrPjfknXFgsh9vx)
+  Decoded: originalMint=So11111111111111111111111111111111111111112 | hops=1 | prepaid=1 | hopAmountRaw=400000000 | invariantsOk=true
+  LiveMint: SPL Token mint inspected live (mint revoked, freeze revoked)
+  Verdict:  PASS (8/8) | authorityMode=REVOKED_AUTHORITY_REQUIRED | source=LIVE_RPC
+
+Account: R2cYTVioqV5gWZE565zpPhd7Ek1xtaBgfRfdQajEtvF (https://explorer.solana.com/address/R2cYTVioqV5gWZE565zpPhd7Ek1xtaBgfRfdQajEtvF)
+  Decoded: originalMint=So11111111111111111111111111111111111111112 | hops=3 | prepaid=3 | hopAmountRaw=57014925373 | invariantsOk=true
+  LiveMint: SPL Token mint inspected live (mint revoked, freeze revoked)
+  Verdict:  PASS (8/8) | authorityMode=REVOKED_AUTHORITY_REQUIRED | source=LIVE_RPC
+

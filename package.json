@@ -1,0 +1,49 @@
+{
+  "name": "aegishop-solana-capital-agent",
+  "version": "3.0.1",
+  "private": true,
+  "description": "AegisHop v3.0.1 — Protocol-Accurate Solana Capital Risk Guardrail, Live Mainnet RouteConfig Decoder, 64-Hop MultiHopper Pre-Flight Engine, Ace Research MCP Synthesizer & 7-Tool Stdio MCP Server.",
+  "type": "module",
+  "exports": {
+    ".": "./src/engine/agentCore.ts",
+    "./policy": "./src/engine/policyEngine.ts",
+    "./multihopper": "./src/engine/multiHopper.ts",
+    "./route-decoder": "./src/engine/onchain/routeConfigDecoder.ts"
+  },
+  "scripts": {
+    "dev": "vite --port 5175",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4175",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx src/cli.ts demo",
+    "demo:devnet": "tsx src/cli.ts demo --devnet-anchor",
+    "mcp": "tsx src/mcp/sapMcpServer.ts",
+    "check-eligibility": "tsx scripts/check-eligibility.ts",
+    "preflight:example": "tsx examples/externalAgentPreflight.ts",
+    "preflight:real-route": "tsx scripts/preflight-real-route.ts"
+  },
+  "keywords": [
+    "solana",
+    "oobe-protocol",
+    "synapse-sap",
+    "steve-capital",
+    "multihopper",
+    "ace-data-cloud",
+    "x402",
+    "mcp",
+    "autonomous-agent"
+  ],
+  "license": "MIT",
+  "optionalDependencies": {
+    "@solana/web3.js": "^3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.0.9"
+  }
+}

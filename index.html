@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AegisHop v2 — Solana Capital Risk Guardrail &amp; MultiHopper Pre-Flight Engine</title>
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-live">SAP v2 GUARDRAIL · BIGINT PRE-FLIGHT · LIVE RPC INSPECTOR</span>
+        <h1>AegisHop <span class="muted">Solana Capital Risk Guard &amp; Pre-Flight Engine</span></h1>
+      </div>
+      <div class="status-pills">
+        <span id="rpc-status" class="pill pill-neutral" role="status" aria-live="polite">Probing Solana RPC…</span>
+        <span id="kill-status" class="pill pill-ok">Kill Switch: ARMED</span>
+        <span id="chain-status" class="pill pill-ok">SHA-256 Chain: VERIFIED (0)</span>
+      </div>
+    </header>
+
+    <div class="honesty-banner" role="note">
+      <strong>Provenance Transparency:</strong> Solana RPC slot probes, protocol program ID checks, mint authority lookups (<code>getAccountInfo</code>), and tx signature checks (<code>getSignatureStatuses</code>) run <strong>LIVE</strong> against Solana RPC. Portfolio settlement &amp; preset scenarios run in zero-key <strong>LOCAL_SIMULATION</strong> (or <strong>HYBRID_RPC</strong> when paired with live mint inspection) — simulated outputs are never labeled On-Chain Confirmed.
+    </div>
+
+    <main class="grid-layout">
+      <!-- PANEL 1: Judge Control Deck + Loop + Kill Switch + Sliders -->
+      <section class="panel controls-panel">
+        <div class="panel-header">
+          <h2>Guardrail Evaluation, Autonomous Loop &amp; Adversarial Tests</h2>
+          <div class="btn-row">
+            <button id="btn-judge-demo" type="button" class="btn btn-primary">▶ Run 15s Judge Demo</button>
+            <button id="btn-auto-loop" type="button" class="btn btn-good" aria-pressed="false">🔁 Start Auto-Loop</button>
+            <button id="btn-kill-switch" type="button" class="btn btn-danger" aria-pressed="false">🛑 Engage Kill Switch</button>
+          </div>
+        </div>
+        <p class="subcopy">
+          Pre-flight safety guardrail for <strong>OOBE SAP v2</strong> (<code>SAPpUhsW…</code>),
+          <strong>MultiHopper Token-2022</strong> (4-stage 1:1 custody vault + Transfer Hook + timelocked keeper hops), and
+          <strong>Ace Data Cloud x402</strong> (HTTP 402 wire-format parser).
+        </p>
+
+        <div class="action-groups">
+          <div class="action-group">
+            <h3>Preset Execution Scenarios (Zero-Key Replay)</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-good" data-scenario="BULL_MOMENTUM">⚡ Bull Momentum (3-Hop)</button>
+              <button type="button" class="btn btn-good" data-scenario="TREASURY_REBALANCE">⚖️ Treasury Rebalance (2-Hop)</button>
+              <button type="button" class="btn btn-warn" data-scenario="HIGH_VOL_HOLD">⏸ High-Vol HOLD Signal</button>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <h3>Adversarial Attack Injectors (Prove Fail-Closed Safety)</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-danger" data-scenario="RUG_INJECTION">☠️ Inject Rug Mint/Freeze</button>
+              <button type="button" class="btn btn-danger" data-scenario="SLIPPAGE_ATTACK">📉 Inject 240bps MEV Spike</button>
+              <button type="button" class="btn btn-danger" data-scenario="DRAWDOWN_BREACH">🛑 Inject -8% Drawdown</button>
+              <button type="button" class="btn btn-danger" data-scenario="NAN_POISON">🧪 Inject NaN Poison</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-sliders-box">
+          <div class="policy-sliders-header">
+            <h3>Live Interactive Risk Policy Caps (BigInt Micro-USDC Precision)</h3>
+            <button id="btn-reset-policy" type="button" class="btn btn-ghost btn-sm">↺ Default Caps</button>
+          </div>
+          <div class="sliders-grid">
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label for="slider-allocation">Max Trade Allocation</label>
+                <output id="out-allocation" for="slider-allocation" class="slider-value">20.0% (2000 bps)</output>
+              </div>
+              <input
+                type="range"
+                id="slider-allocation"
+                name="maxAllocationBps"
+                min="500"
+                max="5000"
+                step="100"
+                value="2000"
+                aria-valuetext="20.0 percent (2000 basis points)"
+              />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label for="slider-slippage">Max Slippage Ceiling</label>
+                <output id="out-slippage" for="slider-slippage" class="slider-value">75 bps (0.75%)</output>
+              </div>
+              <input
+                type="range"
+                id="slider-slippage"
+                name="maxSlippageBps"
+                min="10"
+                max="300"
+                step="5"
+                value="75"
+                aria-valuetext="75 basis points (0.75 percent)"
+              />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label for="slider-drawdown">Daily Drawdown Breaker</label>
+                <output id="out-drawdown" for="slider-drawdown" class="slider-value">5.0% (500 bps)</output>
+              </div>
+              <input
+                type="range"
+                id="slider-drawdown"
+                name="maxDailyDrawdownBps"
+                min="100"
+                max="1500"
+                step="50"
+                value="500"
+                aria-valuetext="5.0 percent (500 basis points)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi">
+            <span class="kpi-label">Simulated Portfolio</span>
+            <strong id="kpi-total">$10,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">USDC Vault</span>
+            <strong id="kpi-usdc">$6,500.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">SOL Position</span>
+            <strong id="kpi-sol">20.0000 SOL</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Blocked Attacks</span>
+            <strong id="kpi-blocked" class="text-good">0</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">0.25% Integrator Fee</span>
+            <strong id="kpi-revshare">$0.0000</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Custom Intent Builder with Live Solana RPC Mint Authority Inspection -->
+      <section class="panel custom-panel">
+        <div class="panel-header">
+          <h2 id="custom-intent-heading">Custom Pre-Flight Intent Builder + Live Mint Inspection</h2>
+          <span id="mint-inspect-badge" class="pill pill-neutral">Mint Source: Not Inspected</span>
+        </div>
+
+        <form id="custom-intent-form" aria-labelledby="custom-intent-heading" class="custom-form">
+          <div class="form-field form-field-wide">
+            <label for="input-mint">Output Token Mint Address (Base58 — Mainnet/Devnet)</label>
+            <div class="inline-input-row">
+              <input
+                type="text"
+                id="input-mint"
+                name="outputMint"
+                value="So11111111111111111111111111111111111111112"
+                required
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="mint-inspect-result"
+              />
+              <button id="btn-inspect-mint" type="button" class="btn btn-good">🔍 Inspect Live Mint</button>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip" data-mint="So11111111111111111111111111111111111111112">SOL</button>
+              <button type="button" class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+              <button type="button" class="chip" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+              <button type="button" class="chip" data-mint="2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo">PYUSD (Token-2022)</button>
+            </div>
+            <div id="mint-inspect-result" class="field-status" role="status" aria-live="polite">
+              Click <strong>Inspect Live Mint</strong> to query Solana RPC <code>getAccountInfo(jsonParsed)</code> for real <code>mintAuthority</code> &amp; <code>freezeAuthority</code>.
+            </div>
+          </div>
+
+          <div class="form-grid-5">
+            <div class="form-field">
+              <label for="input-amount">Amount (USD)</label>
+              <input type="number" id="input-amount" name="amountUsd" min="1" max="100000" step="10" value="1250" required />
+            </div>
+            <div class="form-field">
+              <label for="input-hops">Hops (1–64)</label>
+              <input type="number" id="input-hops" name="hopsRequested" min="1" max="64" step="1" value="3" required />
+            </div>
+            <div class="form-field">
+              <label for="input-delay">Timelock (sec/hop)</label>
+              <input type="number" id="input-delay" name="hopDelaySeconds" min="1" max="3600" step="5" value="20" required />
+            </div>
+            <div class="form-field">
+              <label for="input-slippage">Slippage (bps)</label>
+              <input type="number" id="input-slippage" name="quotedSlippageBps" min="0" max="5000" step="1" value="30" required />
+            </div>
+            <div class="form-field">
+              <label for="input-conviction">Ace Score (0–100)</label>
+              <input type="number" id="input-conviction" name="convictionScore" min="0" max="100" step="1" value="84" required />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">⚡ Evaluate Custom Pre-Flight Intent</button>
+            <button id="btn-probe-x402" type="button" class="btn btn-ghost">🌐 Probe Ace x402 HTTP 402</button>
+          </div>
+          <div id="x402-probe-result" class="field-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- PANEL 3: 8-Gate Policy Matrix -->
+      <section class="panel gates-panel">
+        <div class="panel-header">
+          <h2>8-Gate Deny-by-Default Risk Policy Matrix</h2>
+          <span id="verdict-badge" class="pill pill-neutral">Awaiting Intent</span>
+        </div>
+        <div id="gates-list" class="gates-list">
+          <p class="empty">Trigger any scenario, run the Auto-Loop, or evaluate a Custom Intent to inspect live BigInt gate checks.</p>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Authentic 4-Stage MultiHopper Token-2022 Route Plan -->
+      <section class="panel route-panel">
+        <div class="panel-header">
+          <h2>MultiHopper Token-2022 4-Stage Lifecycle &amp; Timelock Plan</h2>
+          <span id="route-provenance-badge" class="pill pill-neutral">Collateral: 1:1 Vault</span>
+        </div>
+        <div id="route-view" class="route-view">
+          <p class="empty">Approved intents render the 4-stage MultiHopper Core / Token-2022 Wrapper / Orchestrator Timelock / Redeem plan and SAP v2 Memo Anchor payload here.</p>
+        </div>
+      </section>
+
+      <!-- PANEL 5: Verified On-Chain Proof Registry & Live Program Health -->
+      <section class="panel proof-panel">
+        <div class="panel-header">
+          <h2 id="proof-registry-heading">Verified On-Chain Proof Registry &amp; Protocol Program Health</h2>
+          <div class="btn-row">
+            <label for="select-cluster" class="sr-only">Solana RPC Cluster</label>
+            <select id="select-cluster" name="cluster" class="select-control">
+              <option value="https://api.mainnet-beta.solana.com" selected>Mainnet-Beta RPC</option>
+              <option value="https://api.devnet.solana.com">Devnet RPC</option>
+            </select>
+            <button id="btn-verify-programs" type="button" class="btn btn-good btn-sm">🔄 Verify 4 Programs</button>
+          </div>
+        </div>
+
+        <div id="programs-grid" class="programs-grid" role="status" aria-live="polite">
+          <p class="empty">Probing OOBE SAP v2 &amp; MultiHopper Solana Program IDs…</p>
+        </div>
+
+        <form id="decode-route-form" aria-labelledby="proof-registry-heading" class="tx-verify-form" style="margin-bottom: 12px;">
+          <div class="form-field form-field-wide">
+            <label for="input-route-account">Live Binary MultiHopper RouteConfig Decoder (Mainnet-Beta Account)</label>
+            <div class="inline-input-row">
+              <input
+                type="text"
+                id="input-route-account"
+                name="routeAccount"
+                value="7PjbPZ6A3SNFRc1J8EA9B58K7CM66WDabTNcJ5EfH7D"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+              <button type="submit" class="btn btn-good">🧩 Decode Live RouteConfig</button>
+            </div>
+            <div id="route-decode-result" class="field-status" role="status" aria-live="polite">
+              Decodes real Anchor Borsh bytes (discriminator <code>c703e687c62b39a0</code>) from MultiHopper Core (<code>3jLoS2wb…</code>).
+            </div>
+          </div>
+        </form>
+
+        <form id="verify-tx-form" aria-labelledby="proof-registry-heading" class="tx-verify-form">
+          <div class="form-field form-field-wide">
+            <label for="input-tx-sig">Verify Any Real Steve Capital / MultiHopper / Devnet Tx Signature</label>
+            <div class="inline-input-row">
+              <input
+                type="text"
+                id="input-tx-sig"
+                name="txSignature"
+                placeholder="Paste real Base58 Solana transaction signature (64–88 chars)…"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+              <button type="submit" class="btn btn-good">✓ Verify On-Chain Tx</button>
+            </div>
+            <div id="tx-verify-result" class="field-status" role="status" aria-live="polite">
+              No fabricated hashes are stored. Paste a real Solana signature to verify via <code>getSignatureStatuses</code>.
+            </div>
+          </div>
+        </form>
+
+        <div id="usage-registry-grid" class="usage-registry-grid" aria-live="polite">
+          <p class="empty">Loading Single-Source-of-Truth Proof Registry…</p>
+        </div>
+      </section>
+
+      <!-- PANEL 6: Tamper-Evident SHA-256 SAP Audit Ledger -->
+      <section class="panel ledger-panel">
+        <div class="panel-header">
+          <h2>Tamper-Evident SHA-256 SAP Audit Ledger</h2>
+          <div class="btn-row">
+            <button id="btn-tamper-demo" type="button" class="btn btn-danger">🧨 Tamper Attack Demo</button>
+            <button id="btn-verify-chain" type="button" class="btn btn-ghost">🔍 Verify Chain</button>
+            <button id="btn-export-json" type="button" class="btn btn-ghost">⬇ Export Audit JSON</button>
+            <button id="btn-reset" type="button" class="btn btn-ghost">↺ Reset</button>
+          </div>
+        </div>
+        <div id="tamper-alert" class="tamper-alert" hidden role="alert"></div>
+        <div id="ledger-list" class="ledger-list">
+          <p class="empty">No decisions logged yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>

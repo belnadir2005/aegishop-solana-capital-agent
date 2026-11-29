@@ -1,0 +1,47 @@
+name: Test, Secret Scan, Build & Deploy AegisHop to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Secret & Keypair Leak Scan
+        run: |
+          if [ -f .env ]; then echo "ERROR: .env committed"; exit 1; fi
+          if grep -rnE "BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|SOLANA_DEVNET_KEYPAIR_JSON=\[[0-9]" src tests scripts examples; then
+            echo "ERROR: Potential private key or keypair detected"; exit 1;
+          fi
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify Browser Bundle Has Zero @solana/web3.js Runtime Dependency
+        run: |
+          if grep -rq "@solana/web3.js\|Keypair.fromSecretKey" dist/assets/*.js; then
+            echo "ERROR: @solana/web3.js leaked into browser bundle"; exit 1;
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
